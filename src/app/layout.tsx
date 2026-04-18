@@ -1,29 +1,31 @@
-
 import type { Metadata } from "next";
-import { PT_Sans } from "next/font/google";
-import "./globals.css";
+import { DM_Sans } from "next/font/google";
 import { Providers } from "@/components/common/Providers";
+import "./globals.css";
 
-const ptSans = PT_Sans({
+const dmSans = DM_Sans({
   subsets: ["latin"],
-  weight: ["400", "700"],
+  weight: ["300", "400", "500", "700"],
   variable: "--font-sans",
 });
 
 export const metadata: Metadata = {
-  title: "CheckIn",
-  description: "QR Code based attendance system.",
+  title: "CheckIn — Control de Acceso Inteligente",
+  description: "Sistema de control de asistencia con reconocimiento facial, QR y huella dactilar. Ideal para empresas, colegios y gimnasios.",
   icons: null,
 };
 
 export default function RootLayout({
   children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+}: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html className="h-full" lang="en">
-      <body className={`font-sans antialiased h-full bg-transparent ${ptSans.variable}`}>
+    <html lang="es" suppressHydrationWarning>
+      <head>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+      </head>
+      <body suppressHydrationWarning className={`font-sans antialiased h-full bg-transparent ${dmSans.variable}`}>
         <Providers>
           {children}
         </Providers>
